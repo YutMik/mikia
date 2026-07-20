@@ -1,0 +1,73 @@
+{
+  "id": "birch-rush",
+  "name": "Scenario — Birch Rush",
+  "sites": [
+    { "id": "s1", "name": "北の森", "supply": 120, "harvestCost": 300 },
+    { "id": "s2", "name": "湖畔", "supply": 80, "harvestCost": 450 },
+    { "id": "s3", "name": "山麓", "supply": 100, "harvestCost": 350 }
+  ],
+  "factories": [
+    { "id": "f1", "name": "第一工場", "capacity": 60, "prodCost": 800, "invCap": 40 },
+    { "id": "f2", "name": "第二工場", "capacity": 45, "prodCost": 700, "invCap": 30 }
+  ],
+  "retailers": [
+    { "id": "r1", "name": "都心店", "demand": 35 },
+    { "id": "r2", "name": "郊外店", "demand": 20 },
+    { "id": "r3", "name": "港町店", "demand": 25 },
+    { "id": "r4", "name": "新興店", "demand": 15 }
+  ],
+  "rawCost": {
+    "s1": { "f1": 60, "f2": 140 },
+    "s2": { "f1": 120, "f2": 80 },
+    "s3": { "f1": 90, "f2": 100 }
+  },
+  "truckCost": {
+    "f1": { "r1": 600, "r2": 900, "r3": 1200, "r4": 1500 },
+    "f2": { "r1": 1100, "r2": 700, "r3": 500, "r4": 800 }
+  },
+  "alpha": 2.0,
+  "holdCost": 50,
+  "truckCap": 10,
+  "price": 3500,
+  "shortagePenalty": 1200,
+  "disposalCost": 800,
+  "violationPenalty": 2000,
+  "scenario": {
+    "id": "birch-rush",
+    "name": "Birch Rush",
+    "weeks": 10,
+    "demandJitter": 0.1,
+    "jitterOverride": { "8": 2.0, "9": 2.0, "10": 2.0 },
+    "seed": 20260718,
+    "starThresholds": [70, 85, 95],
+    "teaser": {
+      "3": "…新興店のあたりで、何かが起こる気配がする。"
+    },
+    "events": [
+      {
+        "week": 4,
+        "type": "demand_spike",
+        "target": "r4",
+        "multiplier": 2.5,
+        "duration": 2,
+        "card": {
+          "title": "新興店で北欧ブームが爆発！",
+          "body": "SNSでバズった椅子 KLUMPA の需要が2.5倍に。2週間続く見込み。",
+          "hint": "第二工場の在庫バッファを事前に積んでおいたか？"
+        }
+      },
+      {
+        "week": 6,
+        "type": "storage_overflow",
+        "target": "f1",
+        "multiplier": 0.5,
+        "duration": 2,
+        "card": {
+          "title": "第一工場、倉庫改装中",
+          "body": "第一工場の在庫容量が2週間、半分になります。あふれた家具は廃棄（¥800/unit）。",
+          "hint": "作りすぎ注意。JIT気味に流そう。"
+        }
+      }
+    ]
+  }
+}

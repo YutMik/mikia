@@ -1,0 +1,35 @@
+{
+  "id": "tutorial",
+  "name": "Sandbox — Tutorial Forest",
+  "sites": [
+    { "id": "s1", "name": "北の森", "supply": 120, "harvestCost": 300 },
+    { "id": "s2", "name": "湖畔", "supply": 80, "harvestCost": 450 },
+    { "id": "s3", "name": "山麓", "supply": 100, "harvestCost": 350 }
+  ],
+  "factories": [
+    { "id": "f1", "name": "第一工場", "capacity": 60, "prodCost": 800, "invCap": 40 },
+    { "id": "f2", "name": "第二工場", "capacity": 45, "prodCost": 700, "invCap": 30 }
+  ],
+  "retailers": [
+    { "id": "r1", "name": "都心店", "demand": 35 },
+    { "id": "r2", "name": "郊外店", "demand": 20 },
+    { "id": "r3", "name": "港町店", "demand": 25 },
+    { "id": "r4", "name": "新興店", "demand": 15 }
+  ],
+  "rawCost": {
+    "s1": { "f1": 60, "f2": 140 },
+    "s2": { "f1": 120, "f2": 80 },
+    "s3": { "f1": 90, "f2": 100 }
+  },
+  "truckCost": {
+    "f1": { "r1": 600, "r2": 900, "r3": 1200, "r4": 1500 },
+    "f2": { "r1": 1100, "r2": 700, "r3": 500, "r4": 800 }
+  },
+  "alpha": 2.0,
+  "holdCost": 50,
+  "truckCap": 10,
+  "price": 3500,
+  "shortagePenalty": 1200,
+  "disposalCost": 800,
+  "violationPenalty": 2000
+}

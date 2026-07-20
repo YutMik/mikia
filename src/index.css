@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f7f3ec;
+  --color-ink: #2b2b28;
+  --color-forest: #3e6b4f;
+  --color-blueprint: #3a5fa0;
+  --color-warn: #d97c2b;
+  --color-gold: #b8912a;
+  --font-display: "Archivo", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+
+.tnum {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 制約違反アークの点滅（説明書の「注意」風） */
+@keyframes violation-pulse {
+  0%,
+  100% {
+    stroke-opacity: 1;
+  }
+  50% {
+    stroke-opacity: 0.35;
+  }
+}
+.arc-violation {
+  animation: violation-pulse 0.9s ease-in-out infinite;
+}
+
+/* MIP完了: 青アークの stagger 描画 */
+@keyframes mip-draw {
+  from {
+    stroke-dashoffset: 60;
+    opacity: 0.2;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+.arc-mip {
+  animation: mip-draw 0.4s ease-out backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arc-violation,
+  .arc-mip {
+    animation: none;
+  }
+}
